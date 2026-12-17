@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quer sair comigo no sábado?</title>
+<meta property="og:title" content="Tenho uma pergunta pra você">
+<meta property="og:description" content="Abre aqui, é rapidinho.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blush: #ffc9d5;
+  --cherry: #b3123c;
+  --wine: #4a0a1f;
+  --wax: #ffe9dc;
+  --flame: #ffb648;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--blush); overflow-x: clip; }
+body {
+  min-height: 100svh;
+  background: var(--blush);
+  color: var(--wine);
+  font: 400 1.125rem/1.5 Figtree, system-ui, sans-serif;
+  overflow-x: clip;
+  transition: background 1.2s;
+}
+h1, h2, h3, .hora { font-family: "Yeseva One", Georgia, serif; font-weight: 400; text-wrap: balance; }
+h1, h2 { font-size: clamp(2.6rem, 11vw, 5rem); line-height: 1.05; letter-spacing: -.01em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+/* Pergunta */
+#pergunta {
+  min-height: 100svh;
+  padding: 2rem 1.5rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+#pergunta h1 { max-width: 11ch; color: var(--cherry); }
+#pergunta p { max-width: 30ch; }
+button { font: inherit; border: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#sim {
+  display: grid; place-items: center;
+  width: 13rem; height: 12rem;
+  background: none; color: #fff;
+  font: 400 2.6rem/1 "Yeseva One", Georgia, serif;
+  animation: bater 1.6s ease-in-out infinite;
+}
+#sim > * { grid-area: 1 / 1; }
+#sim svg { width: 100%; fill: var(--cherry); }
+#sim span { position: relative; top: -.2em; }
+#sim:focus-visible { color: #fff; outline-color: var(--wine); }
+#nao {
+  width: 8rem; padding: .7rem 0;
+  border-radius: 99px;
+  background: #fff; color: var(--wine);
+  font-weight: 600;
+  user-select: none; -webkit-user-select: none;
+  transition: transform .22s cubic-bezier(.2, .9, .3, 1.2);
+}
+@keyframes bater { 0%, 30%, 60%, 100% { transform: scale(1); } 15%, 45% { transform: scale(1.06); } }
+
+/* Roteiro */
+body.aceito { background: var(--wine); color: var(--wax); }
+#roteiro { max-width: 40rem; margin: auto; padding: clamp(3rem, 10vh, 6rem) 1.5rem 4rem; }
+#roteiro h2 { color: var(--blush); outline: 0; }
+#roteiro header p { margin-top: 1.25rem; max-width: 34ch; }
+ol { list-style: none; padding: 0; margin: 5rem 0 4.5rem; display: grid; gap: 4.5rem; }
+li {
+  display: grid; grid-template-columns: 3.5rem 1fr; gap: 1.75rem; align-items: end;
+  animation: acender 1s calc(.5s + var(--i) * .7s) backwards;
+}
+.hora { font-size: 2.5rem; line-height: 1; color: var(--flame); }
+h3 { font-size: 1.6rem; line-height: 1.2; margin: .4rem 0 .25rem; }
+/* as velas encurtam conforme a noite passa */
+.vela {
+  position: relative;
+  height: var(--altura);
+  border-radius: .5rem .5rem .2rem .2rem;
+  background: linear-gradient(#ffd08a, var(--wax) 40%, var(--blush));
+}
+.vela::before { /* chama */
+  content: ""; position: absolute; left: 50%; bottom: calc(100% + 4px);
+  width: 1.25rem; height: 2.2rem; margin-left: -.625rem;
+  border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+  background: radial-gradient(circle at 50% 80%, #fff 15%, #ffe39a 40%, var(--flame) 75%);
+  box-shadow: 0 0 2rem .6rem #ffb64880, 0 0 7rem 3rem #ffb64838;
+  transform-origin: 50% 100%;
+  animation: tremer 2.6s calc(var(--i) * -.9s) ease-in-out infinite;
+}
+.vela::after { /* pavio */
+  content: ""; position: absolute; left: calc(50% - 1px); bottom: 100%;
+  width: 2px; height: .6rem; background: var(--wine);
+}
+@keyframes acender { from { opacity: .12; filter: brightness(.5); } }
+@keyframes tremer {
+  0%, 100% { transform: rotate(-1.5deg) scaleY(1); }
+  35% { transform: rotate(2deg) scaleY(1.07); }
+  70% { transform: rotate(-.5deg) scaleY(.95); }
+}
+.musica h3 { color: var(--blush); }
+.musica a {
+  display: inline-block; margin-top: 1.25rem; padding: .85rem 1.6rem;
+  border-radius: 99px; background: var(--blush); color: var(--wine);
+  font-weight: 600; text-decoration: none;
+}
+.musica a:hover { background: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<main id="pergunta">
+  <h1>Quer sair comigo no sábado?</h1>
+  <p>Eu sei que você já disse sim. Mas eu queria perguntar direito.</p>
+  <button id="sim"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 91C18 66 1 49 1 28 1 12 13 1 27 1c10 0 18 5 23 14C55 6 63 1 73 1c14 0 26 11 26 27 0 21-17 38-49 63Z"/></svg><span>Sim</span></button>
+  <button id="nao">Não</button>
+</main>
+
+<main id="roteiro" hidden>
+  <header>
+    <h2 tabindex="-1">Eu sabia que você ia dizer sim</h2>
+    <p>Sábado, 19 de dezembro. Você só precisa ficar pronta, o resto é comigo.</p>
+  </header>
+  <ol>
+    <li style="--i:0; --altura:9rem">
+      <div class="vela"></div>
+      <div><p class="hora">16:30</p><h3>O Uber passa pra te buscar</h3><p>Na porta da sua casa.</p></div>
+    </li>
+    <li style="--i:1; --altura:6.5rem">
+      <div class="vela"></div>
+      <div><p class="hora">18:00</p><h3>Candlelight Concert</h3><p>Música à luz de velas, na Fundec Sorocaba.</p></div>
+    </li>
+    <li style="--i:2; --altura:4rem">
+      <div class="vela"></div>
+      <div><p class="hora">19:30</p><h3>Jantar no Capolino</h3><p>Pra conversar sem pressa nenhuma.</p></div>
+    </li>
+  </ol>
+  <section class="musica">
+    <h3>Enquanto sábado não chega</h3>
+    <p>Essa aqui é pra você: “I know love”, da Tate McRae.</p>
+    <a href="https://www.youtube.com/watch?v=cVG807Biok4" target="_blank" rel="noopener">Ouvir no YouTube</a>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const sim = $('#sim'), nao = $('#nao');
+const falas = ['Quase!', 'Errou', 'Nem vem', 'Tenta o sim', 'Não?'];
+let x = 0, y = 0, fugas = 0;
+
+const perto = (r, px, py, m) =>
+  px > r.left - m && px < r.right + m && py > r.top - m && py < r.bottom + m;
+
+// Posição de destino do botão (offset* ignora o transform, então vale até no meio da animação)
+function alvo() {
+  const left = nao.offsetLeft + x - scrollX, top = nao.offsetTop + y - scrollY;
+  return { left, top, right: left + nao.offsetWidth, bottom: top + nao.offsetHeight };
+}
+
+function fugir(px, py) {
+  const w = nao.offsetWidth, h = nao.offsetHeight;
+  const vw = document.documentElement.clientWidth, vh = innerHeight;
+  const evitar = [sim, $('h1'), $('#pergunta p')].map(e => e.getBoundingClientRect());
+  let l, t;
+  for (let i = 0; i < 300; i++) {
+    l = 12 + Math.random() * (vw - w - 24);
+    t = 12 + Math.random() * (vh - h - 24);
+    // em tela pequena pode não caber longe do texto: aí só desvia do "Sim"
+    const livre = (i < 150 ? evitar : evitar.slice(0, 1)).every(r => l + w < r.left - 8 || l > r.right + 8 || t + h < r.top - 8 || t > r.bottom + 8);
+    if (livre && Math.hypot(l + w / 2 - px, t + h / 2 - py) > 150) break;
+  }
+  x = l - nao.offsetLeft + scrollX;
+  y = t - nao.offsetTop + scrollY;
+  nao.style.transform = `translate(${x}px, ${y}px)`;
+  nao.textContent = falas[fugas++ % falas.length];
+}
+
+// Mouse foge ao chegar perto; toque foge no pointerdown, antes do clique
+for (const tipo of ['pointermove', 'pointerdown'])
+  document.addEventListener(tipo, e => {
+    if (!$('#pergunta').hidden && perto(alvo(), e.clientX, e.clientY, e.pointerType === 'mouse' ? 45 : 10))
+      fugir(e.clientX, e.clientY);
+  });
+// Teclado também não escapa
+nao.addEventListener('focus', () => { const r = alvo(); fugir(r.left, r.top); });
+addEventListener('resize', () => { x = y = 0; nao.style.transform = ''; });
+
+sim.addEventListener('click', async () => {
+  sim.disabled = true;
+  nao.style.visibility = 'hidden';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    sim.style.zIndex = 1;
+    sim.style.position = 'relative';
+    sim.querySelector('span').style.visibility = 'hidden';
+    await sim.animate({ transform: ['scale(1)', 'scale(.85)', 'scale(30)'], offset: [0, .25, 1] },
+      { duration: 1000, easing: 'ease-in', fill: 'forwards' }).finished;
+    document.body.style.transition = 'none';
+    document.body.style.background = 'var(--cherry)';
+    document.body.offsetWidth; // aplica o fundo cereja antes de escurecer até o vinho
+    document.body.style.cssText = '';
+  }
+  $('#pergunta').hidden = true;
+  $('#roteiro').hidden = false;
+  document.body.classList.add('aceito');
+  document.documentElement.style.background = 'var(--wine)';
+  scrollTo(0, 0);
+  $('#roteiro h2').focus({ preventScroll: true });
+});
+</script>
+</body>
+</html>
