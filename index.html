@@ -67,43 +67,37 @@ button { font: inherit; border: 0; cursor: pointer; touch-action: manipulation; 
 
 /* Roteiro */
 body.aceito { background: var(--wine); color: var(--wax); }
-#roteiro { max-width: 40rem; margin: auto; padding: clamp(3rem, 10vh, 6rem) 1.5rem 4rem; }
-#roteiro h2 { color: var(--blush); outline: 0; }
+#roteiro { max-width: 62rem; margin: auto; padding: clamp(3rem, 10vh, 6rem) 1.5rem 5rem; }
+#roteiro h2 { color: var(--blush); outline: 0; max-width: 13ch; }
 #roteiro header p { margin-top: 1.25rem; max-width: 34ch; }
-ol { list-style: none; padding: 0; margin: 5rem 0 4.5rem; display: grid; gap: 4.5rem; }
-li {
-  display: grid; grid-template-columns: 3.5rem 1fr; gap: 1.75rem; align-items: end;
-  animation: acender 1s calc(.5s + var(--i) * .7s) backwards;
+ol { list-style: none; padding: 0; margin: 3.5rem 0 4.5rem; display: grid; gap: 4.5rem; }
+.parada { display: grid; gap: 1.75rem; align-items: center; }
+.hora { font-size: 3rem; line-height: 1; color: var(--flame); }
+h3 { font-size: 1.75rem; line-height: 1.2; margin: .4rem 0 .35rem; }
+.cena { display: block; width: 100%; max-width: 30rem; margin: auto; filter: brightness(.3) saturate(.6); transition: filter 1.4s .2s; }
+.acesa .cena { filter: none; }
+.mapa { border-radius: 1.75rem; }
+@media (min-width: 48rem) {
+  .parada { grid-template-columns: 1.15fr 1fr; gap: 4rem; }
+  .parada:nth-child(even) .cena { order: 1; }
+  ol { gap: 6rem; margin: 4.5rem 0 6rem; }
 }
-.hora { font-size: 2.5rem; line-height: 1; color: var(--flame); }
-h3 { font-size: 1.6rem; line-height: 1.2; margin: .4rem 0 .25rem; }
-/* as velas encurtam conforme a noite passa */
-.vela {
-  position: relative;
-  height: var(--altura);
-  border-radius: .5rem .5rem .2rem .2rem;
-  background: linear-gradient(#ffd08a, var(--wax) 40%, var(--blush));
-}
-.vela::before { /* chama */
-  content: ""; position: absolute; left: 50%; bottom: calc(100% + 4px);
-  width: 1.25rem; height: 2.2rem; margin-left: -.625rem;
-  border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
-  background: radial-gradient(circle at 50% 80%, #fff 15%, #ffe39a 40%, var(--flame) 75%);
-  box-shadow: 0 0 2rem .6rem #ffb64880, 0 0 7rem 3rem #ffb64838;
-  transform-origin: 50% 100%;
-  animation: tremer 2.6s calc(var(--i) * -.9s) ease-in-out infinite;
-}
-.vela::after { /* pavio */
-  content: ""; position: absolute; left: calc(50% - 1px); bottom: 100%;
-  width: 2px; height: .6rem; background: var(--wine);
-}
-@keyframes acender { from { opacity: .12; filter: brightness(.5); } }
+.chama { transform-box: fill-box; transform-origin: 50% 100%; animation: tremer 2.6s ease-in-out infinite; }
+.pulsa { transform-box: fill-box; transform-origin: 50% 100%; animation: bater 1.6s ease-in-out infinite; }
+.pisca { animation: piscar 3.4s ease-in-out infinite; }
+.nota { opacity: 0; animation: subir 5s ease-out infinite; }
 @keyframes tremer {
-  0%, 100% { transform: rotate(-1.5deg) scaleY(1); }
-  35% { transform: rotate(2deg) scaleY(1.07); }
-  70% { transform: rotate(-.5deg) scaleY(.95); }
+  0%, 100% { transform: rotate(-2deg) scaleY(1); }
+  35% { transform: rotate(3deg) scaleY(1.1); }
+  70% { transform: rotate(-1deg) scaleY(.92); }
 }
+@keyframes piscar { 50% { opacity: .45; } }
+@keyframes subir { 20% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -70px); } }
+@keyframes girar { to { transform: rotate(1turn); } }
+.musica { color: inherit; }
 .musica h3 { color: var(--blush); }
+.vinil { max-width: 17rem; }
+.vinil g { transform-origin: 100px 100px; animation: girar 6s linear infinite; }
 .musica a {
   display: inline-block; margin-top: 1.25rem; padding: .85rem 1.6rem;
   border-radius: 99px; background: var(--blush); color: var(--wine);
@@ -117,6 +111,7 @@ h3 { font-size: 1.6rem; line-height: 1.2; margin: .4rem 0 .25rem; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="coracao" viewBox="0 0 100 92"><path d="M50 91C18 66 1 49 1 28 1 12 13 1 27 1c10 0 18 5 23 14C55 6 63 1 73 1c14 0 26 11 26 27 0 21-17 38-49 63Z"/></symbol></svg>
 
 <main id="pergunta">
   <h1>Quer sair comigo no sábado?</h1>
@@ -131,27 +126,129 @@ h3 { font-size: 1.6rem; line-height: 1.2; margin: .4rem 0 .25rem; }
     <p>Sábado, 19 de dezembro. Você só precisa ficar pronta, o resto é comigo.</p>
   </header>
   <ol>
-    <li style="--i:0; --altura:9rem">
-      <div class="vela"></div>
+    <li class="parada">
+      <svg class="cena mapa" viewBox="0 0 400 300" aria-hidden="true">
+        <rect width="400" height="300" fill="#f29bb0"/>
+        <path d="M0 0H62V52H0Z" fill="#a8bd8c"/><path d="M192 160H290V227H192Z" fill="#a8bd8c"/>
+        <g fill="#7f9c69"><circle cx="20" cy="18" r="9"/><circle cx="42" cy="34" r="8"/><circle cx="212" cy="180" r="10"/><circle cx="236" cy="205" r="9"/><circle cx="268" cy="184" r="12"/></g>
+        <ellipse cx="240" cy="181" rx="13" ry="7" fill="#b9c6ee"/>
+        <g fill="#e07f99">
+          <rect x="8" y="76" width="22" height="26" rx="3"/><rect x="36" y="84" width="18" height="44" rx="3"/><rect x="8" y="110" width="22" height="24" rx="3"/>
+          <rect x="88" y="10" width="34" height="30" rx="3"/><rect x="130" y="16" width="32" height="26" rx="3"/><rect x="198" y="10" width="26" height="32" rx="3"/><rect x="232" y="18" width="46" height="24" rx="3"/><rect x="320" y="8" width="30" height="34" rx="3"/><rect x="358" y="18" width="34" height="24" rx="3"/>
+          <rect x="200" y="80" width="36" height="22" rx="3"/><rect x="244" y="80" width="36" height="50" rx="3"/><rect x="200" y="110" width="36" height="22" rx="3"/>
+          <rect x="8" y="172" width="44" height="22" rx="3"/><rect x="8" y="202" width="26" height="16" rx="3"/><rect x="90" y="172" width="30" height="46" rx="3"/><rect x="128" y="172" width="34" height="20" rx="3"/><rect x="128" y="200" width="34" height="18" rx="3"/>
+          <rect x="320" y="176" width="30" height="40" rx="3"/><rect x="358" y="170" width="34" height="46" rx="3"/><rect x="90" y="256" width="70" height="36" rx="3"/><rect x="200" y="256" width="40" height="36" rx="3"/><rect x="248" y="256" width="32" height="36" rx="3"/><rect x="320" y="256" width="60" height="36" rx="3"/>
+        </g>
+        <g stroke="#ffeef0" fill="none"><path stroke-width="20" d="M0 60H400M0 150H400M0 235H400M70 0V300M180 0V300M300 0V300"/></g>
+        <path d="M-30 235H58Q70 235 70 223V162Q70 150 82 150H168Q180 150 180 138V72Q180 60 192 60H288Q300 60 300 72V138Q300 150 312 150H350" fill="none" stroke="#b3123c" stroke-width="5" stroke-linecap="round"/>
+        <!-- casa dela -->
+        <path d="M98 108 125 84l27 24v28H98Z" fill="#fff"/><path d="M91 110 125 79l34 31" fill="none" stroke="#b3123c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M118 136v-17a7 7 0 0 1 14 0v17Z" fill="#4a0a1f"/>
+        <use class="pulsa" href="#coracao" x="109" y="36" width="32" height="30" fill="#b3123c"/>
+        <!-- concerto -->
+        <path d="M350 148c-5-10-19-18-19-33a19 19 0 0 1 38 0c0 15-14 23-19 33Z" fill="#4a0a1f"/>
+        <path d="M345 122v-14l12-3v14" fill="none" stroke="#ffb648" stroke-width="2.5"/><circle cx="342.500" cy="122" r="3.500" fill="#ffb648"/><circle cx="354.500" cy="119" r="3.500" fill="#ffb648"/>
+        <g>
+          <path d="M18-7 62-20V20L18 7Z" fill="#ffd98a" opacity=".55"/>
+          <rect x="-23" y="-12" width="46" height="24" rx="9" fill="#2b0512"/>
+          <path d="M7-9q6 9 0 18l-5-2V-7ZM-14-8q-4 8 0 16l4-2V-6Z" fill="#b9c6ee"/>
+          <rect x="-10" y="-8" width="13" height="16" rx="3" fill="#4a0a1f"/>
+          <use href="#coracao" x="-8" y="-4.500" width="9" height="9" fill="#ffc9d5"/>
+          <path d="M20-9v5M20 4v5" stroke="#fff3c4" stroke-width="3" stroke-linecap="round"/>
+          <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyTimes="0;.3;.52;.92;1" keyPoints="0;.374;.374;1;1" path="M-30 235H58Q70 235 70 223V162Q70 150 82 150H168Q180 150 180 138V72Q180 60 192 60H288Q300 60 300 72V138Q300 150 312 150H350"/>
+          <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="1;1;0" keyTimes="0;.95;1"/>
+        </g>
+      </svg>
       <div><p class="hora">16:30</p><h3>O Uber passa pra te buscar</h3><p>Na porta da sua casa.</p></div>
     </li>
-    <li style="--i:1; --altura:6.5rem">
-      <div class="vela"></div>
+    <li class="parada">
+      <svg class="cena" viewBox="0 0 400 360" aria-hidden="true">
+        <defs>
+          <clipPath id="arco"><path d="M0 344V190A200 190 0 0 1 400 190V344Q400 360 384 360H16Q0 360 0 344Z"/></clipPath>
+          <radialGradient id="luz" cx="50%" cy="50%" r="62%"><stop stop-color="#ffcb72"/><stop offset=".4" stop-color="#e8663f"/><stop offset=".75" stop-color="#8e0f2e"/><stop offset="1" stop-color="#5e0a22"/></radialGradient>
+        </defs>
+        <g clip-path="url(#arco)">
+          <rect width="400" height="360" fill="url(#luz)"/>
+          <path d="M0 0H130Q104 150 34 262H0ZM400 0H270Q296 150 366 262H400Z" fill="#b3123c"/>
+          <path d="M96 0Q80 140 22 262M60 0Q52 130 8 240M304 0Q320 140 378 262M340 0Q348 130 392 240" fill="none" stroke="#7c0b29" stroke-width="7"/>
+          <path d="M0 262H400V360H0Z" fill="#2b0512"/>
+          <!-- piano e pianista -->
+          <g fill="#1d030c">
+            <path d="M152 200Q158 128 222 118 272 114 306 158L298 200Z"/>
+            <path d="M144 198H302Q314 198 314 210V226H144Z"/><path d="M128 211H150V226H128Z"/>
+            <path d="M152 224h8l-2 42h-5ZM292 224h8l-2 42h-5ZM222 224h7l-1 42h-5Z"/>
+            <circle cx="102" cy="148" r="12"/><path d="M91 163Q103 157 111 168L113 190 136 203 134 210 104 203 106 226 128 231 130 264H121L118 239 84 238Q80 190 91 163Z"/>
+            <path d="M74 237H112V244H108V266H103V244H83V266H78V244H74Z"/>
+          </g>
+          <path d="M152 200Q158 128 222 118 272 114 306 158M144 198H302" fill="none" stroke="#ffcf83" stroke-width="2"/>
+          <path d="M130 211h18" stroke="#ffe9dc" stroke-width="3"/>
+          <g fill="#ffe9dc"><path class="nota" d="M172 104V82l14-4v22a5 4 0 1 1-3-3V85l-8 2v19a5 4 0 1 1-3-2Z"/><path class="nota" style="animation-delay:-2.500s" d="M250 108V84l9 6-6-1v21a5 4 0 1 1-3-2Z"/></g>
+          <g id="velas"></g>
+        </g>
+      </svg>
       <div><p class="hora">18:00</p><h3>Candlelight Concert</h3><p>Música à luz de velas, na Fundec Sorocaba.</p></div>
     </li>
-    <li style="--i:2; --altura:4rem">
-      <div class="vela"></div>
-      <div><p class="hora">19:30</p><h3>Jantar no Capolino</h3><p>Pra conversar sem pressa nenhuma.</p></div>
+    <li class="parada">
+      <svg class="cena" viewBox="0 0 400 360" aria-hidden="true">
+        <defs>
+          <linearGradient id="noite" x2="0" y2="1"><stop stop-color="#231447"/><stop offset=".7" stop-color="#8b2a62"/><stop offset="1" stop-color="#e0607a"/></linearGradient>
+          <clipPath id="janela"><circle cx="200" cy="150" r="142"/></clipPath>
+          <radialGradient id="brilho"><stop stop-color="#ffcb72" stop-opacity=".75"/><stop offset="1" stop-color="#ffb648" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g clip-path="url(#janela)">
+          <rect width="400" height="300" fill="url(#noite)"/>
+          <path d="M262 96a23 23 0 1 1-20 34 20 20 0 0 0 20-34Z" fill="#ffe9dc"/>
+          <g fill="#fff"><circle cx="120" cy="100" r="1.800"/><circle cx="160" cy="122" r="1.500"/><circle cx="205" cy="88" r="2"/><circle cx="300" cy="128" r="1.800"/><circle cx="92" cy="138" r="1.500"/><circle cx="226" cy="132" r="1.500"/></g>
+          <path d="M50 300V205H82V186H112V212H136V172H164V200H196V182H222V208H250V168H280V196H308V184H350V300Z" fill="#4b1745"/>
+          <g fill="#ffcb72"><path d="M92 194h5v6h-5zM144 180h5v6h-5zM152 192h5v6h-5zM258 176h5v6h-5zM268 188h5v6h-5zM206 190h5v6h-5zM318 192h5v6h-5z"/></g>
+        </g>
+        <circle cx="200" cy="150" r="142" fill="none" stroke="#b3123c" stroke-width="9"/>
+        <path d="M76 80Q138 88 200 62 262 88 324 80" fill="none" stroke="#1d030c" stroke-width="2"/>
+        <g fill="#ffcb72"><circle class="pisca" cx="104" cy="86" r="5"/><circle class="pisca" style="animation-delay:-1s" cx="138" cy="84" r="5"/><circle class="pisca" style="animation-delay:-2s" cx="172" cy="77" r="5"/><circle class="pisca" style="animation-delay:-.500s" cx="228" cy="77" r="5"/><circle class="pisca" style="animation-delay:-1.500s" cx="262" cy="86" r="5"/><circle class="pisca" style="animation-delay:-2.500s" cx="296" cy="86" r="5"/></g>
+        <!-- cadeiras -->
+        <g id="cadeira"><path d="M26 190V350M70 190V350" stroke="#7c0b29" stroke-width="7" stroke-linecap="round"/><use href="#coracao" x="6" y="152" width="84" height="80" fill="#d42a55"/><rect x="18" y="268" width="90" height="13" rx="6" fill="#d42a55"/></g>
+        <use href="#cadeira" transform="matrix(-1 0 0 1 400 0)"/>
+        <!-- mesa -->
+        <path d="M76 246Q74 300 62 346 84 354 106 344 132 356 162 346 200 358 238 346 268 356 294 344 316 354 338 346 326 300 324 246Z" fill="#ffc9d5"/>
+        <path d="M110 262Q110 310 106 344M164 270V346M236 270V346M290 262Q290 310 294 344" fill="none" stroke="#f29bb0" stroke-width="4"/>
+        <ellipse cx="200" cy="246" rx="124" ry="26" fill="#fff3ec"/>
+        <circle cx="200" cy="182" r="88" fill="url(#brilho)"/>
+        <g fill="#fff" stroke="#f29bb0" stroke-width="2"><ellipse cx="124" cy="247" rx="27" ry="8"/><ellipse cx="276" cy="247" rx="27" ry="8"/></g>
+        <g fill="#b3123c"><use href="#coracao" x="117" y="240" width="14" height="11"/><use href="#coracao" x="269" y="240" width="14" height="11"/></g>
+        <g id="taca"><path d="M152 198h24q1 24-12 27-13-3-12-27Z" fill="#ffffff66"/><path d="M152.500 208h23q-1 15-11.500 17-10.500-2-11.500-17Z" fill="#b3123c"/><path d="M164 225v23M155 249h18" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/><path d="M152 198h24q1 24-12 27-13-3-12-27Z" fill="none" stroke="#fff" stroke-width="1.500"/></g>
+        <use href="#taca" x="72"/>
+        <path d="M193 206h14v48h-14Z" fill="#ffd9a6"/><ellipse cx="200" cy="255" rx="15" ry="4" fill="#b3123c"/>
+        <path class="chama" d="M200 176q10 14 7 22-2 6-7 6t-7-6q-3-8 7-22Z" fill="#ffb648"/><ellipse cx="200" cy="198" rx="3" ry="5" fill="#fff"/>
+      </svg>
+      <div><p class="hora">19:30</p><h3>Jantar no Capolino</h3><p>Mesa pra dois, pra conversar sem pressa nenhuma.</p></div>
     </li>
   </ol>
-  <section class="musica">
-    <h3>Enquanto sábado não chega</h3>
-    <p>Essa aqui é pra você: “I know love”, da Tate McRae.</p>
-    <a href="https://www.youtube.com/watch?v=cVG807Biok4" target="_blank" rel="noopener">Ouvir no YouTube</a>
+  <section class="musica parada">
+    <svg class="cena vinil" viewBox="0 0 200 200" aria-hidden="true"><g>
+      <circle cx="100" cy="100" r="98" fill="#1d030c"/>
+      <g fill="none" stroke="#5e1a30" stroke-width="1.500"><circle cx="100" cy="100" r="86"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="50"/></g>
+      <path d="M100 100 60 12A97 97 0 0 1 100 3ZM100 100 140 188A97 97 0 0 1 100 197Z" fill="#fff" opacity=".1"/>
+      <circle cx="100" cy="100" r="38" fill="#ffc9d5"/><use href="#coracao" x="77" y="79" width="46" height="43" fill="#b3123c"/><circle cx="100" cy="100" r="4" fill="#4a0a1f"/>
+    </g></svg>
+    <div>
+      <h3>Enquanto sábado não chega</h3>
+      <p>Essa aqui é pra você: “I know love”, da Tate McRae.</p>
+      <a href="https://www.youtube.com/watch?v=cVG807Biok4" target="_blank" rel="noopener">Ouvir no YouTube</a>
+    </div>
   </section>
 </main>
 
 <script>
+// Velas do palco: três fileiras, maiores na frente
+document.querySelector('#velas').innerHTML = [[276, 17, .6], [306, 13, .85], [346, 10, 1.2]].map(([y, n, k], f) =>
+  Array.from({ length: n }, (_, i) => {
+    const h = 16 + (i * 7 + f * 5) % 12;
+    return `<g transform="translate(${(i + .5) * 400 / n} ${y}) scale(${k})">
+      <circle cy="${-h - 7}" r="24" fill="url(#brilho)" opacity=".6"/>
+      <rect x="-5" y="${-h}" width="10" height="${h}" rx="2" fill="#ffe0c2"/>
+      <path class="chama" style="animation-delay:${-(i * 37 % 26) / 10}s" d="M0 ${-h - 16}q6 8 4 12-1 3-4 3t-4-3q-2-4 4-12Z" fill="#ffd36b"/></g>`;
+  }).join('')).join('');
+
 const $ = s => document.querySelector(s);
 const sim = $('#sim'), nao = $('#nao');
 const falas = ['Quase!', 'Errou', 'Nem vem', 'Tenta o sim', 'Não?'];
@@ -194,6 +291,21 @@ for (const tipo of ['pointermove', 'pointerdown'])
 nao.addEventListener('focus', () => { const r = alvo(); fugir(r.left, r.top); });
 addEventListener('resize', () => { x = y = 0; nao.style.transform = ''; });
 
+// Cada cena acende quando aparece na tela; o carrinho parte do começo da rota
+function acenderCenas() {
+  const mapa = $('.mapa');
+  const olho = new IntersectionObserver(vistas => vistas.forEach(v => {
+    if (!v.isIntersecting) return;
+    v.target.classList.add('acesa');
+    olho.unobserve(v.target);
+    if (!v.target.contains(mapa)) return;
+    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    mapa.setCurrentTime(parado ? 4 : 0);
+    if (parado) mapa.pauseAnimations();
+  }), { threshold: .25 });
+  document.querySelectorAll('.parada').forEach(p => olho.observe(p));
+}
+
 sim.addEventListener('click', async () => {
   sim.disabled = true;
   nao.style.visibility = 'hidden';
@@ -213,6 +325,7 @@ sim.addEventListener('click', async () => {
   document.body.classList.add('aceito');
   document.documentElement.style.background = 'var(--wine)';
   scrollTo(0, 0);
+  acenderCenas();
   $('#roteiro h2').focus({ preventScroll: true });
 });
 </script>
